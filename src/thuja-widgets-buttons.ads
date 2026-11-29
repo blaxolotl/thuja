@@ -1,11 +1,12 @@
 with Bedrock.Input; use Bedrock.Input;
 with Thuja.Buffers; use Thuja.Buffers;
+with Ada.Calendar; use Ada.Calendar;
 
 package Thuja.Widgets.Buttons is
 
    type State is record
-      Enabled   : Boolean := True;
-      Pressed   : Boolean := False;
+      Enabled           : Boolean := True;
+      Highlighted_Until : Time := Time_Of (1901, 1, 1);
    end record;
 
    procedure Handle
@@ -18,7 +19,7 @@ package Thuja.Widgets.Buttons is
      (Frame : in out Buffer;
       Area  : Rect;
       Text  : String;
-      S     : in out State)
+      S     : State)
      with Pre => In_Range (Area);
 
 end Thuja.Widgets.Buttons;

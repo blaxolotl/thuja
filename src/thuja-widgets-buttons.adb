@@ -15,19 +15,15 @@ package body Thuja.Widgets.Buttons is
       Was_Clicked := False;
 
       if not S.Enabled then
-         S.Pressed := False;
          return;
       end if;
 
       if E.Kind = Key_Down and then E.Key = Key_Return then
          Was_Clicked := True;
-         S.Pressed := True;
          Used := True;
+         S.Highlighted_Until := Clock + 0.150;
       elsif E.Kind = Key_Up and then E.Key = Key_Return then
-         S.Pressed := False;
          Used := True;
-      elsif E.Kind = Key_Down or else E.Kind = Text_Input then
-         S.Pressed := False;
       end if;
    end Handle;
 
@@ -35,11 +31,11 @@ package body Thuja.Widgets.Buttons is
      (Frame : in out Buffer;
       Area  : Rect;
       Text  : String;
-      S     : in out State)
+      S     : State)
    is
       Border_Style : constant Style :=
         (if not S.Enabled then Dim (Plain)
-         elsif S.Pressed then Bold (Plain)
+         elsif Clock < S.Highlighted_Until then Bold (Plain)
          else Plain);
    begin
       if Area.Extent.Width < 2 or else Area.Extent.Height < 2 then
@@ -57,8 +53,6 @@ package body Thuja.Widgets.Buttons is
          Text  => Text,
          S     => Border_Style,
          Align => Thuja.Widgets.Labels.Center);
-
-      S.Pressed := False;
    end Draw;
 
 end Thuja.Widgets.Buttons;
